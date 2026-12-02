@@ -1,37 +1,38 @@
 import Link from 'next/link'
-import { Poster } from '@/components/Poster'
+import { ExplainerPreview } from '@/components/explainers/Explainers'
 import type { Project } from '@/lib/projects'
+import { cn } from '@/lib/utils'
 
-/**
- * Projects as a list. Each entry has a large figure that wipes from the input data to the analysis, then the title,
- * the question and a summary.
- */
-export function ProjectList({ items, firstFigure = 1, headingLevel = 3 }: { items: Project[]; firstFigure?: number; headingLevel?: 2 | 3 }) {
+/** Featured projects as alternating rows: a preview of the project's graphic, then title, badges, summary and link. */
+export function ProjectList({ items, headingLevel = 3 }: { items: Project[]; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
-    <ol className="divide-y divide-line border-y border-line">
+    <ol className="grid gap-6">
       {items.map((p, i) => (
-        <li key={p.slug} className="grid gap-5 py-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-12">
-          <figure className="lg:col-span-7">
-            <Link href={`/projects/${p.slug}/`} tabIndex={-1} aria-hidden className="block">
-              <Poster input={p.thumb.input} src={p.thumb.src} labels={p.thumb.labels} alt={p.thumb.alt} />
-            </Link>
-            <figcaption className="mt-2 text-[12.5px] leading-snug text-ink-3">
-              <span className="font-semibold text-ink-2">Figure {firstFigure + i}.</span> {p.thumb.caption}
-            </figcaption>
-          </figure>
-          <div className="lg:col-span-5">
-            <H className="text-[21px] font-semibold leading-snug tracking-[-0.01em] text-ink md:text-[24px]">
-              <Link href={`/projects/${p.slug}/`} className="title-link">
+        <li key={p.slug} className="group card grid gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <Link href={`/projects/${p.slug}/`} tabIndex={-1} aria-hidden className={cn('block lg:col-span-6', i % 2 === 1 && 'lg:order-2')}>
+            <ExplainerPreview kind={p.explainer} />
+          </Link>
+          <div className="lg:col-span-6">
+            <ul className="flex flex-wrap gap-1.5">
+              {p.badges.map((b) => (
+                <li key={b} className="badge">
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <H className="mt-3 text-[21px] font-semibold leading-snug tracking-[-0.015em] text-ink md:text-[24px]">
+              <Link href={`/projects/${p.slug}/`} className="hover:text-accent">
                 {p.title}
               </Link>
             </H>
             <p className="mt-1.5 text-[13.5px] text-ink-3">{p.context}</p>
-            <p className="prose-text mt-4 text-ink-2">
-              <span className="font-sans text-[14px] font-semibold text-ink">Question: </span>
-              {p.question}
+            <p className="mt-3 text-[15.5px] leading-relaxed text-ink-2">{p.tagline}</p>
+            <p className="mt-4">
+              <Link href={`/projects/${p.slug}/`} className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-accent hover:text-accent-ink">
+                How it works<span className="sr-only">: {p.short}</span> <span aria-hidden>→</span>
+              </Link>
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
           </div>
         </li>
       ))}

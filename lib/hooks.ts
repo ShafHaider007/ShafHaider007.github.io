@@ -44,3 +44,28 @@ export function useReveal<T extends Element>(threshold = 0.5) {
   }, [threshold])
   return [ref, on] as const
 }
+
+/**
+ * Index that steps through 0..n-1 every `ms` while `run` is true and the element is on screen. Returns -1 when the
+ * reader prefers reduced motion, meaning "show every step as active".
+ */
+export function useCycle<T extends Element>(n: number, ms = 2400) {
+  const ref = useRef<T | null>(null)
+  const [i, setI] = useState(-1)
+  const [visible, setVisible] = useState(false)
+  const reduced = usePrefersReducedMotion()
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (reduced || !visible) return
+    setI((v) => (v < 0 ? 0 : v))
+    const id = window.setInterval(() => setI((v) => (v + 1) % n), ms)
+    return () => window.clearInterval(id)
+  }, [reduced, visible, n, ms])
+  return [ref, reduced ? -1 : i, setI] as const
+}

@@ -10,11 +10,11 @@ export function PersonJsonLd() {
     alternateName: profile.fullName,
     url: `${siteUrl}/`,
     email: `mailto:${profile.email}`,
-    jobTitle: 'GIS and Remote Sensing Expert',
+    jobTitle: 'GIS Expert',
     worksFor: { '@type': 'Organization', name: profile.employer, url: profile.employerHref },
     alumniOf: { '@type': 'CollegeOrUniversity', name: profile.university },
     address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
-    knowsAbout: ['Remote sensing', 'Geographic information systems', 'Land-cover change', 'Land degradation', 'Urban heat'],
+    knowsAbout: ['Remote sensing', 'GeoAI', 'Land-cover change', 'Forest degradation', 'Land degradation', 'Urban heat'],
     sameAs: profile.links.map((l) => l.href),
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />

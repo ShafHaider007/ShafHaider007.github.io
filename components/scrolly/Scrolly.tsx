@@ -62,7 +62,7 @@ export function Scrolly({ steps, graphic, className, caption }: Props) {
         {/* figure: sticky top half on phones, sticky right column on desktop */}
         <div
           data-scrolly-graphic
-          className="sticky top-0 z-10 h-[50vh] border-b border-line bg-paper py-2 lg:order-2 lg:top-[7vh] lg:h-[82vh] lg:border-0 lg:bg-transparent lg:py-0"
+          className="sticky top-[88px] z-10 h-[46vh] border-b border-line bg-paper py-2 sm:top-[57px] lg:order-2 lg:top-[13vh] lg:h-[76vh] lg:border-0 lg:bg-transparent lg:py-0"
         >
           <div className="relative h-full w-full">{graphic(state)}</div>
           {caption && <div className="mt-2 hidden text-[12.5px] leading-snug text-ink-2 lg:block">{caption}</div>}

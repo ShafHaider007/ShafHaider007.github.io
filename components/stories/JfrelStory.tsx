@@ -40,7 +40,7 @@ export function JfrelStory() {
     <>
       <Scrolly steps={steps} graphic={(s) => (d ? <Graphic d={d} s={s} /> : <div className="h-full animate-pulse bg-line/40" />)} />
       <DemoNote>
-        The study’s maps and results are not shown here. This walk-through repeats the method on a 15 × 17 km open-data test
+        The study’s maps and results are not shown here, and its classifiers (TempCNN, L-TAE and a Random Forest canopy-cover model) are not rerun. This simplified walk-through shows the same sequence of steps on a 15 × 17 km open-data test
         area near Murree, using Sentinel-2 images, ESA WorldCover as reference labels and Hansen Global Forest Change for
         comparison. The numbers describe the test area only.
       </DemoNote>
@@ -68,7 +68,7 @@ function buildSteps(d: Data | null) {
             change.
           </p>
           <p className="font-sans text-[13.5px] leading-relaxed text-ink-3">
-            The study used 2016, 2020 and 2024. This walk-through uses {y.join(', ')}.
+            The study used 2016, 2020 and 2024, with radar fused in to fill cloud gaps. This walk-through uses {y.join(', ')}.
           </p>
         </>
       ),
@@ -79,7 +79,7 @@ function buildSteps(d: Data | null) {
       body: (
         <>
           <p>
-            Each year is mapped on its own at 10 m. A random forest model learns from labelled pixels, using ten spectral bands and
+            Each year is mapped on its own at 10 m. The study used temporal deep learning (TempCNN and L-TAE); this walk-through uses a simpler random forest that learns from labelled pixels, using ten spectral bands and
             five indices such as NDVI.
           </p>
           <p>
@@ -133,7 +133,7 @@ function buildSteps(d: Data | null) {
       body: (
         <>
           <p>
-            Degradation rarely removes a whole 10 m pixel of forest. Spectral unmixing estimates how much of each pixel is green
+            Degradation rarely removes a whole 10 m pixel of forest. The study modelled canopy cover with a Random Forest; here, spectral unmixing estimates how much of each pixel is green
             leaves, bare soil and shadow, which gives a measure of canopy density.
           </p>
           <p>

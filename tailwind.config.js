@@ -5,7 +5,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
@@ -22,7 +22,7 @@ module.exports = {
         gain: 'var(--gain)',
       },
       maxWidth: {
-        page: '76rem',
+        page: '74rem',
         prose: '42rem',
       },
     },

@@ -2,3 +2,4 @@ out
 .next
 node_modules
 scripts
+next-env.d.ts

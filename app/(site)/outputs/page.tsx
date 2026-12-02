@@ -19,20 +19,20 @@ export default function OutputsPage() {
   return (
     <article className="page pb-20 pt-10 md:pb-24 md:pt-14">
       <header className="max-w-prose">
-        <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.02em] text-ink md:text-[40px]">Reports and outputs</h1>
+        <p className="kicker">Outputs</p>
+        <h1 className="mt-2 text-[36px] font-semibold leading-tight tracking-[-0.03em] text-ink md:text-[48px]">Reports and outputs</h1>
         <p className="prose-text mt-4 text-ink-2">
-          Reports I contributed to, workshops, my final-year design project, and the live platforms and apps I worked on. Each entry
-          gives my role as stated in my CV.
+          A report to the UN, national reporting, workshops, research projects and the live platforms I worked on. Each entry gives my role as stated in my CV.
         </p>
       </header>
 
       <section aria-labelledby="reports" className="mt-12">
-        <h2 id="reports" className="border-t border-ink pt-4 text-[22px] font-semibold tracking-[-0.01em] text-ink md:text-[24px]">
-          Reports, workshops and the design project
+        <h2 id="reports" className="text-[22px] font-semibold tracking-[-0.02em] text-ink md:text-[26px]">
+          Reports, research and workshops
         </h2>
-        <ol className="mt-6 divide-y divide-line border-y border-line">
+        <ol className="mt-6 grid gap-4">
           {outputs.map((o) => (
-            <li key={o.kind + o.title} className="grid gap-2 py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
+            <li key={o.kind + o.title} className="card grid gap-2 p-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 md:p-6">
               <div className="text-[13.5px] text-ink-3">
                 <p>{o.kind}</p>
                 <p className="mt-0.5 font-mono text-ink-2">
@@ -40,7 +40,7 @@ export default function OutputsPage() {
                 </p>
               </div>
               <div className="max-w-prose">
-                <h3 className="prose-text font-medium leading-snug">
+                <h3 className="text-[17px] font-semibold leading-snug text-ink">
                   <Text>{o.title}</Text>
                 </h3>
                 <dl className="mt-3 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[14.5px] leading-relaxed">
@@ -81,23 +81,23 @@ export default function OutputsPage() {
       </section>
 
       <section aria-labelledby="platforms" className="mt-14">
-        <h2 id="platforms" className="border-t border-ink pt-4 text-[22px] font-semibold tracking-[-0.01em] text-ink md:text-[24px]">
-          Live platforms and apps
+        <h2 id="platforms" className="text-[22px] font-semibold tracking-[-0.02em] text-ink md:text-[26px]">
+          Live platforms
         </h2>
         <p className="mt-2 max-w-prose text-[15px] leading-relaxed text-ink-2">
-          Production systems I contributed to as part of a team or as a freelancer. The links go to external sites.
+          Production systems I contributed to as part of a development team. The links go to external sites.
         </p>
-        <table className="mt-6 w-full border-collapse text-left text-[14.5px]">
-          <caption className="sr-only">Live platforms and apps, with the project each belongs to</caption>
+        <table className="card mt-6 w-full overflow-hidden text-left text-[14.5px]">
+          <caption className="sr-only">Live platforms, with the project each belongs to</caption>
           <thead>
-            <tr className="border-b border-ink text-[13px] text-ink-2">
-              <th scope="col" className="py-2 pr-4 font-medium">
+            <tr className="border-b border-line bg-slate-50 text-[13px] text-ink-2">
+              <th scope="col" className="px-4 py-2.5 font-medium">
                 Platform or app
               </th>
-              <th scope="col" className="hidden py-2 pr-4 font-medium sm:table-cell">
+              <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">
                 Where
               </th>
-              <th scope="col" className="py-2 font-medium">
+              <th scope="col" className="px-4 py-2.5 font-medium">
                 Project
               </th>
             </tr>
@@ -105,17 +105,21 @@ export default function OutputsPage() {
           <tbody>
             {platforms.map((p) => (
               <tr key={p.href} className="border-b border-line align-top">
-                <td className="py-2.5 pr-4">
+                <td className="px-4 py-3">
                   <a href={p.href} className="link" rel="noreferrer">
                     {p.name}
                   </a>
                   <span className="block text-[13px] text-ink-3 sm:hidden">{p.host}</span>
                 </td>
-                <td className="hidden py-2.5 pr-4 text-ink-2 sm:table-cell">{p.host}</td>
-                <td className="py-2.5">
-                  <Link href={`/projects/${p.project}/`} className="link">
-                    {getProject(p.project)?.short}
-                  </Link>
+                <td className="hidden px-4 py-3 text-ink-2 sm:table-cell">{p.host}</td>
+                <td className="px-4 py-3">
+                  {p.project ? (
+                    <Link href={`/projects/${p.project}/`} className="link">
+                      {getProject(p.project)?.short}
+                    </Link>
+                  ) : (
+                    <span className="text-ink-2">Other projects</span>
+                  )}
                 </td>
               </tr>
             ))}

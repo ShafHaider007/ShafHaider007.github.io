@@ -4,12 +4,10 @@ import type { ReactNode } from 'react'
 import { useReveal } from '@/lib/hooks'
 import { viz } from '@/lib/viz'
 
-type Heat = { ndvi: number[]; lst: number[]; r: number; slope: number; intercept: number }
-
 function Frame({ children, n, caption }: { children: ReactNode; n: number; caption: ReactNode }) {
   return (
     <figure>
-      <div className="border border-ink/70 bg-surface p-1">{children}</div>
+      <div className="card overflow-hidden p-1.5">{children}</div>
       <figcaption className="figure-caption">
         <span className="font-semibold text-ink">Figure {n}.</span> {caption}
       </figcaption>
@@ -32,6 +30,33 @@ function YearWipe({ a, b, labelA, labelB, alts, aspect }: { a: string; b: string
         {labelA} → {labelB}
       </span>
     </div>
+  )
+}
+
+export function VerifyFigure({ n }: { n: number }) {
+  return (
+    <Frame
+      n={n}
+      caption={
+        <>
+          Three land-cover maps of the same hills near Murree, each classified on its own (2018, 2020, 2024), then the pixels whose class
+          changes at least once: 45% of the area. After plausibility rules only 12% remains, so most of the apparent change was map
+          error. Made for this site from open data.
+        </>
+      }
+    >
+      <YearWipe
+        a="jfrel/lc_2020.webp"
+        b="jfrel/change_raw.webp"
+        labelA="one map"
+        labelB="where maps disagree"
+        aspect="883 / 1000"
+        alts={[
+          'Land-cover map of the hills near Murree for 2020.',
+          'Map of pixels whose land-cover class changes at least once between three independently made maps.',
+        ]}
+      />
+    </Frame>
   )
 }
 
@@ -113,81 +138,6 @@ export function DrylandFigure({ n }: { n: number }) {
           <span className="text-[13.5px] text-ink">SDG 15.3.1 result (one out, all out)</span>
           <span className="bg-loss px-2 py-1 font-mono text-[11.5px] text-white">Degraded</span>
         </div>
-      </div>
-    </Frame>
-  )
-}
-
-export function HeatFigure({ n, d }: { n: number; d: Heat }) {
-  const [ref, on] = useReveal<HTMLDivElement>(0.4)
-  const W = 440
-  const H = 300
-  const m = { l: 40, r: 12, t: 12, b: 40 }
-  const X = (v: number) => m.l + ((v + 0.1) / 0.9) * (W - m.l - m.r)
-  const Y = (v: number) => H - m.b - ((v - 28) / 18) * (H - m.t - m.b)
-  return (
-    <Frame
-      n={n}
-      caption={
-        <>
-          Vegetation (NDVI, Sentinel-2, 10 June 2019) against land-surface temperature (Landsat 8, 27 June 2019) for 600 sampled
-          pixels in Islamabad, coloured from cool to hot. Recomputed for this site from open data: r = {d.r.toFixed(2)}. The Move
-          Smart project’s own analysis found r = −0.72.
-        </>
-      }
-    >
-      <div ref={ref}>
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="block h-auto w-full"
-          data-animate-children
-          role="img"
-          aria-label={`Scatter plot of 600 sampled pixels: as vegetation (NDVI) rises from 0 to 0.8, surface temperature falls from about 42 to 31 °C. Correlation r = ${d.r.toFixed(2)}.`}
-        >
-          {[30, 34, 38, 42].map((v) => (
-            <g key={v}>
-              <line x1={m.l} x2={W - m.r} y1={Y(v)} y2={Y(v)} stroke="#e3e6e8" />
-              <text x={m.l - 6} y={Y(v) + 4} textAnchor="end" fontSize={11} fill="#5a636a" fontFamily="var(--font-mono)">
-                {v}
-              </text>
-            </g>
-          ))}
-          {[0, 0.2, 0.4, 0.6, 0.8].map((v) => (
-            <text key={v} x={X(v)} y={H - m.b + 16} textAnchor="middle" fontSize={11} fill="#5a636a" fontFamily="var(--font-mono)">
-              {v.toFixed(1)}
-            </text>
-          ))}
-          <text x={(W + m.l) / 2} y={H - 6} textAnchor="middle" fontSize={11.5} fill="#465057">
-            Vegetation (NDVI)
-          </text>
-          <text x={12} y={(H - m.b) / 2} textAnchor="middle" fontSize={11.5} fill="#465057" transform={`rotate(-90 12 ${(H - m.b) / 2})`}>
-            Surface temperature (°C)
-          </text>
-          {d.ndvi.map((v, i) => {
-            const k = Math.max(0, Math.min(1, (d.lst[i] - 31) / 13))
-            return (
-              <circle
-                key={i}
-                cx={X(v)}
-                cy={Y(d.lst[i])}
-                r={2.2}
-                fill={`hsl(${210 - 200 * k} 50% ${47 - 6 * k}%)`}
-                style={{ opacity: on ? 0.65 : 0, transition: 'opacity 500ms ease-out', transitionDelay: `${(i * 37) % 1200}ms` }}
-              />
-            )
-          })}
-          <line
-            x1={X(-0.1)}
-            y1={Y(d.intercept + d.slope * -0.1)}
-            x2={X(0.8)}
-            y2={Y(d.intercept + d.slope * 0.8)}
-            stroke="#15191c"
-            strokeWidth={2}
-            pathLength={1}
-            strokeDasharray="1"
-            style={{ strokeDashoffset: on ? 0 : 1, transition: 'stroke-dashoffset 1200ms ease-in-out 1300ms' }}
-          />
-        </svg>
       </div>
     </Frame>
   )

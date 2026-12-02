@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { siteUrl } from '@/lib/paths'
 
-const title = 'Shaf Haider · GIS and remote sensing'
+const title = 'Shaf Haider · Remote sensing and GeoAI'
 const description =
-  'Shaf Haider is a geoinformatics engineer in Islamabad (BE, NUST, 2025) working on forest change, land degradation and urban heat from satellite data, and applying to graduate programs in geography.'
+  'Shaf Haider is a geoinformatics engineer (NUST, 2025) using remote sensing and GeoAI to measure forest loss and degradation, land degradation, drought and urban heat. He leads national projects in Pakistan and is applying to M.S. programs in Geography.'
 const url = new URL(siteUrl)
 
 export const siteMetadata: Metadata = {

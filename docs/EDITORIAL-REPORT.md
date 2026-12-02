@@ -232,3 +232,37 @@ Fill these in before merging, or tell me the facts and I will.
 - **The final human test:** a professor reading the home page in 30 seconds learns who you are, what you work on, what you want to study, and where the CV and email are. Every number on the site either comes from your CV or transcript or is labelled as a demonstration. The real test is you reading it. If any sentence sounds unlike you, it should change.
 
 The audit (`docs/AUDIT.md`), design direction and this report are in `docs/` of a public repository. They are not part of the website itself. Delete them before merging if you prefer not to publish them.
+
+## Update, December 2026: new CV, statement and light theme
+
+The site was rebuilt on branch `redesign/startup-light` from Shaf's December 2026 CV and statement of intent.
+
+- **Content.** All project, experience, skills and education text follows the new CV.
+  - Added from the statement:
+    - leading a team of seven
+    - the report to the UN
+    - 30 m data replacing the 250–300 m defaults, a first for Pakistan's reporting, run on a NUST supercomputer node
+    - the COP29 selection
+    - home-built sensors, Tangible Landscape and VR
+    - the GeoLLM story
+    - the long-term Ph.D. goal
+  - Research interests now follow the statement: GeoAI that checks its own results, forest degradation and recovery, and satellite measures against the ground and people.
+  - No target university or faculty is named. The phone number is not shown.
+- **Removed per the new CV:**
+  - the GeoFasal, Mottainai and DHA project pages, so those URLs now 404
+  - Upwork and Jugrafiya experience
+  - the outdated `.docx` CV
+  - DHA, the NSDI research and the offline mobile apps now appear as "Other projects" cards.
+- **New project:** GeoLLM (`/projects/geollm/`).
+- **Theme:**
+  - light, product style: Inter and JetBrains Mono, slate text, a teal accent, rounded cards and badges, a sticky blurred header
+  - static highlight tiles, with no counters
+- **Explainers:** each featured project leads with an animated, illustrative workflow graphic (`components/explainers/`), labelled "Illustration". The open-data walk-throughs remain lower on the page as supporting figures. The forest walk-through now says the study used TempCNN, L-TAE and a Random Forest canopy model.
+- **Checks:**
+  - lint, type-check and build pass
+  - no overflow and no console errors on 9 pages at 375, 768 and 1440 px
+  - axe finds no violations, except one transient contrast hit while a figure's labels are fading in
+- **Placeholders still open:**
+  - the report's title, year and author list
+  - UNCCD status
+  - workshop dates, provinces and organisers
