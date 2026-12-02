@@ -4,8 +4,7 @@ import { useMemo } from 'react'
 import { sankey, sankeyLinkHorizontal, type SankeyLink, type SankeyNode } from 'd3-sankey'
 import { Scrolly, type ScrollState } from '@/components/scrolly/Scrolly'
 import { Chip, Count, DemoNote, Figure, Layer, Legend, Wipe, rgb } from '@/components/viz/primitives'
-import { fmt, seg } from '@/lib/viz'
-import { useVizJson } from '@/lib/useVizJson'
+import { fmt, seg, useVizJson } from '@/lib/viz'
 import { cn } from '@/lib/utils'
 
 type Data = {
@@ -197,7 +196,7 @@ function Graphic({ d, s }: { d: Data; s: ScrollState }) {
     return (
       <Figure
         aspect={ASPECT}
-        topLeft={<span className="font-sans font-medium text-[2.4rem] leading-none text-surface drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">{y[k]}</span>}
+        topLeft={<span className="font-serif text-[2.4rem] leading-none text-surface drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">{y[k]}</span>}
         footer={
           <>
             <span>Sentinel-2 L2A median composite · 1–25 September</span>
@@ -251,7 +250,7 @@ function Graphic({ d, s }: { d: Data; s: ScrollState }) {
         aspect={ASPECT}
         topRight={
           <div className="bg-surface/95 px-3 py-2 text-right">
-            <div className="font-sans font-medium text-[1.9rem] leading-none text-ink">
+            <div className="font-serif text-[1.9rem] leading-none text-ink">
               <Count value={Math.round(share * 100)} suffix="%" />
             </div>
             <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-3">pixels changing</div>
@@ -343,7 +342,7 @@ function SankeyFig({ d, t }: { d: Data; t: number }) {
   const path = sankeyLinkHorizontal()
   return (
     <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1 border border-ink/70 bg-surface p-3">
+      <div className="min-h-0 flex-1 border border-ink/80 bg-surface p-3">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" role="img" aria-label="Land-cover transitions between epochs">
           {d.epochs.map((e, i) => (
             <text key={e} x={92 + i * ((W - 184 - 12) / 2) + 6} y={14} textAnchor="middle" className="fill-ink font-mono" fontSize={12}>
@@ -392,7 +391,7 @@ function SankeyFig({ d, t }: { d: Data; t: number }) {
           })}
         </svg>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 pt-2.5 font-mono text-[11px] text-ink-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 pt-2.5 font-mono text-[10.5px] text-ink-3">
         <span>Refined transitions, hectares (flows under 25 ha hidden)</span>
         <span>Faint = stable · strong = change</span>
       </div>
@@ -435,7 +434,7 @@ function Histogram({ d, t }: { d: Data; t: number }) {
           </text>
         ))}
       </svg>
-      <div className="flex flex-wrap gap-x-4 font-mono text-[11px] text-ink-3">
+      <div className="flex flex-wrap gap-x-4 font-mono text-[10.5px] text-ink-3">
         <span className="flex items-center gap-1.5">
           <span className="h-[2px] w-4 bg-[#7c8481]" /> {d.epochs[0]}
         </span>
@@ -457,7 +456,7 @@ function EstimateFig({ d, t }: { d: Data; t: number }) {
   const x = (v: number) => 120 + (v / max) * (W - 150)
   const acc = d.epochs.map((e) => d.accuracy[String(e)])
   return (
-    <div className="flex h-full flex-col justify-center gap-6 border border-ink/70 bg-surface p-6">
+    <div className="flex h-full flex-col justify-center gap-6 border border-ink/80 bg-surface p-6">
       <div>
         <p className="eyebrow">Forest area, middle epoch</p>
         <svg viewBox={`0 0 ${W} 150`} className="mt-3 w-full">
@@ -493,7 +492,7 @@ function EstimateFig({ d, t }: { d: Data; t: number }) {
       <div className="grid grid-cols-3 gap-4 border-t border-line pt-5">
         {acc.map((a, i) => (
           <div key={i}>
-            <div className="font-sans font-medium text-[1.8rem] leading-none text-ink">
+            <div className="font-serif text-[1.8rem] leading-none text-ink">
               <Count value={Math.round(a.oa * 100 * seg(t, 0.2, 0.8))} suffix="%" />
             </div>
             <div className="mt-1.5 text-[12.5px] leading-snug text-ink-3">
@@ -502,7 +501,7 @@ function EstimateFig({ d, t }: { d: Data; t: number }) {
           </div>
         ))}
       </div>
-      <p className="font-mono text-[11px] leading-snug text-ink-3">
+      <p className="font-mono text-[10.5px] leading-snug text-ink-3">
         Stratified random sample, 150 points per map class; reference: ESA WorldCover 2021 standing in for visual
         interpretation.
       </p>
@@ -522,12 +521,12 @@ function EquationFig({ d, t }: { d: Data; t: number }) {
     { label: 'Dense → open forest', ad: degr, ef: 'EF degradation', color: '#e2a840' },
   ]
   return (
-    <div className="flex h-full flex-col justify-center gap-5 border border-ink/70 bg-surface p-6">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-sans font-medium text-[1.55rem] leading-tight text-ink sm:text-[1.9rem]">
+    <div className="flex h-full flex-col justify-center gap-5 border border-ink/80 bg-surface p-6">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-[1.55rem] leading-tight text-ink sm:text-[1.9rem]">
         <span style={{ opacity: seg(t, 0, 0.2) }}>Emissions</span>
         <span style={{ opacity: seg(t, 0.1, 0.3) }}>=</span>
         <span style={{ opacity: seg(t, 0.2, 0.4) }}>Σ</span>
-        <span className="text-loss" style={{ opacity: seg(t, 0.3, 0.5) }}>
+        <span className="text-accent-ink" style={{ opacity: seg(t, 0.3, 0.5) }}>
           AD<sub className="text-[0.55em]">i</sub>
         </span>
         <span style={{ opacity: seg(t, 0.4, 0.6) }}>×</span>
@@ -537,7 +536,7 @@ function EquationFig({ d, t }: { d: Data; t: number }) {
       </div>
       <div className="grid gap-2 font-mono text-[11px] text-ink-3 sm:grid-cols-2">
         <span>
-          <span className="text-loss">AD</span> activity data: hectares per year of each transition (from the maps)
+          <span className="text-accent-ink">AD</span> activity data: hectares per year of each transition (from the maps)
         </span>
         <span>
           <span className="text-[#265c3a]">EF</span> emission factor: tCO₂e per hectare (from field inventory plots)
@@ -550,7 +549,7 @@ function EquationFig({ d, t }: { d: Data; t: number }) {
               <span className="h-2.5 w-2.5" style={{ background: r.color }} />
               {r.label}
             </span>
-            <span className="font-sans font-medium text-[1.35rem] text-ink">
+            <span className="font-serif text-[1.35rem] text-ink">
               <Count value={t > 0.55 ? r.ad : 0} digits={1} /> <span className="text-[0.7em] text-ink-3">ha/yr</span>
             </span>
             <span className="font-mono text-[11px] text-ink-3">× {r.ef}</span>

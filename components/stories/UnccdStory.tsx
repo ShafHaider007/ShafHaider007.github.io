@@ -4,8 +4,7 @@ import Link from 'next/link'
 import { useMemo } from 'react'
 import { Scrolly, type ScrollState } from '@/components/scrolly/Scrolly'
 import { Chip, Count, DemoNote, Figure, Fit, Layer, Legend, Wipe } from '@/components/viz/primitives'
-import { fmt, seg, viz } from '@/lib/viz'
-import { useVizJson } from '@/lib/useVizJson'
+import { fmt, seg, useVizJson, viz } from '@/lib/viz'
 import { cn } from '@/lib/utils'
 
 type Shares = { degraded: number; stable: number; improved: number }
@@ -123,7 +122,7 @@ function buildSteps(d: Data | null) {
           <p>
             With these settings, many new desert farms count as degraded: productivity and land cover improve, but the soil-carbon
             factor decides. Different factors or scoring could change that result. Whether they should is one of my{' '}
-            <Link href="/research/#drylands" className="link">
+            <Link href="/#research" className="link">
               research questions
             </Link>
             .
@@ -204,7 +203,7 @@ function Graphic({ d, s }: { d: Data; s: ScrollState }) {
         aspect={aspect}
         topRight={
           <div className="bg-surface/95 px-3 py-2 text-right">
-            <div className="font-sans font-medium text-[2.2rem] leading-none text-ink">
+            <div className="font-serif text-[2.2rem] leading-none text-ink">
               <Count value={d.sdg_15_3_1 * 100 * seg(p, 0, 0.5)} digits={1} suffix="%" />
             </div>
             <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-3">SDG 15.3.1 · this window</div>
@@ -244,7 +243,7 @@ function Spark({ d, t }: { d: Data; t: number }) {
           </g>
         ))}
       </svg>
-      <div className="font-mono text-[11px] text-ink-3">Window mean annual NDVI, {d.years[0]}–{d.years[d.years.length - 1]}</div>
+      <div className="font-mono text-[10.5px] text-ink-3">Window mean annual NDVI, {d.years[0]}–{d.years[d.years.length - 1]}</div>
     </div>
   )
 }
@@ -259,7 +258,7 @@ function Stack({ d, p }: { d: Data; p: number }) {
     { src: 'unccd/prod.webp', name: 'Productivity' },
   ]
   const sym = (v: number) => (v < 0 ? '−' : v > 0 ? '+' : '0')
-  const tone = (v: number) => (v < 0 ? 'text-loss' : v > 0 ? 'text-gain' : 'text-ink-3')
+  const tone = (v: number) => (v < 0 ? 'text-accent-ink' : v > 0 ? 'text-[#347684]' : 'text-ink-3')
   return (
     <div className="grid h-full grid-rows-[minmax(0,1.3fr)_auto] gap-3">
       <div className="relative min-h-0 [perspective:1800px]">

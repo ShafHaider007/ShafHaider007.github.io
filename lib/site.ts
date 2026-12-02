@@ -25,6 +25,12 @@ export const profile = {
   university: 'National University of Sciences and Technology (NUST)',
   status: 'Applying to M.S. programs in Geography for Fall 2027',
   cvPdf: asset('/Shaf_Haider_CV.pdf'),
+  cv: asset('/Shaf_Haider_CV.pdf'),
+  coords: '33.6844° N, 73.0479° E',
+  summary:
+    'I use satellite data and GeoAI to measure how land changes: forests that thin, drylands that degrade, cities that heat up. Since June 2025 I have led a team of seven on two national projects in Pakistan. I am applying to M.S. programs in Geography for Fall 2027.',
+  current:
+    'GIS Expert at GISPLUS, Islamabad. One of five lead authors of a UNOPS-funded forest-carbon report to the UN, and geospatial team lead for Pakistan’s 2026 UNCCD reporting.',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shaf-haider-51412b231' },
     { label: 'GitHub', href: 'https://github.com/ShafHaider007' },
@@ -45,6 +51,14 @@ export const highlights = [
   { value: 'Team of 7', label: 'led on two national projects since June 2025' },
   { value: '12 °C', label: 'urban heat island found in Islamabad, with r = −0.72 against vegetation' },
   { value: 'GeoLLM', label: 'a language model that writes and runs its own geospatial code' },
+]
+
+/** Facts band on the home page. `count` animates the number. */
+export const facts = [
+  { value: '1 of 5', label: 'lead authors of a UNOPS-funded forest-carbon report submitted to the UN', count: false },
+  { value: '30 m', label: 'national data in Pakistan’s UNCCD reporting, replacing 250–300 m defaults: a first', count: true },
+  { value: 'COP29', label: 'final-year project selected from across NUST for COP29 in Baku', count: false },
+  { value: '7', label: 'people in the team I lead on two national projects', count: true },
 ]
 
 /* ---------------- research interests ---------------- */
@@ -102,6 +116,16 @@ export const interests: Interest[] = [
     projectLabel: 'UNCCD 2026 reporting',
   },
 ]
+
+/** Home-page research questions, built from the interests above. */
+export type Question = { id: Interest['id']; question: string; body: string[]; evidence: string; project: string }
+export const questions: Question[] = interests.map((q) => ({
+  id: q.id,
+  question: q.question,
+  body: [q.background, `${q.aim} ${q.approach}`],
+  evidence: `From ${q.projectLabel}`,
+  project: q.project,
+}))
 
 /* ---------------- other projects ---------------- */
 
@@ -286,6 +310,10 @@ export const education = {
   grade: '3.49 / 4.00',
   project:
     'Urban Mobility and Urban Microclimate: A Live Tool for Best Urban Routes in the Wake of Growing Urban Heat Island Phenomena',
+  thesis:
+    'Urban Mobility and Urban Microclimate: A Live Tool for Best Urban Routes in the Wake of Growing Urban Heat Island Phenomena',
+  aGrades: ['Geography', 'Digital Mapping and Image Processing', 'Geosciences', 'Spatial Databases', 'Web GIS', 'Fundamentals of Urban Planning', 'Probability and Statistics', 'Linear Algebra', 'Numerical Analysis', 'Data Structures and Algorithms', 'Final Year Design Project I and II'],
+  core: ['Introduction to Remote Sensing', 'GIS Programming', 'Spatial Data Analysis', 'Machine Learning', 'Spatial Decision Support Systems', 'Big Data Analytics', 'Photogrammetry', 'Cartography and Map Production'],
   coursework: [
     'Remote Sensing',
     'GIS Programming',

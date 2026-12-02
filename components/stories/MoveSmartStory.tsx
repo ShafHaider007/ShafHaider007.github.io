@@ -3,8 +3,7 @@
 import { type ReactNode, useMemo } from 'react'
 import { Scrolly, type ScrollState } from '@/components/scrolly/Scrolly'
 import { Chip, Count, DemoNote, Figure, Layer, Legend, Wipe } from '@/components/viz/primitives'
-import { fmt, seg } from '@/lib/viz'
-import { useVizJson } from '@/lib/useVizJson'
+import { fmt, seg, useVizJson } from '@/lib/viz'
 
 type Route = { path: number[][]; length_m: number; heat_c: number; shade: number; profile: number[][] }
 type Data = {
@@ -237,7 +236,7 @@ function NetMap({ d, step, p, lstLegend }: { d: Data; step: number; p: number; l
       topRight={
         step === 4 ? (
           <div className="bg-surface/95 px-3 py-2 text-right">
-            <div className="font-sans font-medium text-[1.9rem] leading-none text-ink">
+            <div className="font-serif text-[1.9rem] leading-none text-ink">
               <Count value={shown ? d.iso_bins[shown - 1] : 0} /> min
             </div>
             <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-3">walking from {d.iso_origin_name}</div>
@@ -316,7 +315,7 @@ function Scatter({ d, t }: { d: Data; t: number }) {
   const lt = seg(t, 0.65, 1)
   return (
     <div className="flex h-full flex-col">
-      <div className="relative min-h-0 flex-1 border border-ink/70 bg-surface p-3">
+      <div className="relative min-h-0 flex-1 border border-ink/80 bg-surface p-3">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" role="img" aria-label="Scatter of NDVI against land-surface temperature">
           {[30, 34, 38, 42, 46].map((v) => (
             <g key={v}>
@@ -353,11 +352,11 @@ function Scatter({ d, t }: { d: Data; t: number }) {
           />
         </svg>
         <div className="absolute right-6 top-6 bg-surface/95 px-3 py-2 text-right" style={{ opacity: lt }}>
-          <div className="font-sans font-medium text-[2rem] leading-none text-ink">r = {d.scatter.r.toFixed(2)}</div>
+          <div className="font-serif text-[2rem] leading-none text-ink">r = {d.scatter.r.toFixed(2)}</div>
           <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-3">{d.scatter.ndvi.length.toLocaleString()} pixels</div>
         </div>
       </div>
-      <div className="pt-2.5 font-mono text-[11px] text-ink-3">Random sample of non-water pixels, 30 m · least-squares fit</div>
+      <div className="pt-2.5 font-mono text-[10.5px] text-ink-3">Random sample of non-water pixels, 30 m · least-squares fit</div>
     </div>
   )
 }
@@ -391,7 +390,7 @@ function Profile({ d, a, b }: { d: Data; a: number; b: number }) {
           {fmt(maxD)} m
         </text>
       </svg>
-      <div className="flex flex-wrap gap-x-5 font-mono text-[11px] text-ink-3">
+      <div className="flex flex-wrap gap-x-5 font-mono text-[10.5px] text-ink-3">
         <span>Temperature along each route</span>
         <span className="text-ink">shortest {d.routes.shortest.heat_c.toFixed(1)} °C</span>
         <span style={{ color: COOL }}>coolest {d.routes.coolest.heat_c.toFixed(1)} °C</span>

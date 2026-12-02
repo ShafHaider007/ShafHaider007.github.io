@@ -3,136 +3,118 @@
 @tailwind utilities;
 
 :root {
-  /* Light product palette: white page, slate text, one teal accent with a teal-to-sky gradient used sparingly.
-     Strong colour otherwise lives inside figures, where it carries meaning. All text colours pass WCAG AA on white. */
-  --paper-rgb: 255 255 255;
-  --surface-rgb: 255 255 255;
-  /* figure ground: the paper colour already baked into the figure images */
-  --plate-rgb: 246 244 239;
-  --ink-rgb: 15 23 42;
+  /* Survey-sheet palette: warm paper, graphite ink, one vermilion accent. */
+  --paper-rgb: 246 244 239;
+  --surface-rgb: 255 254 251;
+  --ink-rgb: 27 34 32;
   --paper: rgb(var(--paper-rgb));
+  --surface: rgb(var(--surface-rgb));
   --ink: rgb(var(--ink-rgb));
-  --ink-2: #475569;
-  --ink-3: #5b6b80;
-  --line: #e2e8f0;
-  --accent: #0f766e;
-  --accent-ink: #115e59;
-  --loss: #b8452a;
-  --gain: #2f6f7e;
+  --ink-2: #4b5552;
+  --ink-3: #5f6865;
+  --line: #e1ddd3;
+  --accent: #b8452a;
+  --accent-ink: #933620;
+  --water: #c9dbe3;
+  --land: #ece7dc;
   color-scheme: light;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
     background: var(--paper);
     color: var(--ink);
+    font-feature-settings: 'ss01', 'ss02';
     text-rendering: optimizeLegibility;
   }
 
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
   ::selection {
-    background: #ccfbf1;
+    background: #f1d6cb;
     color: var(--ink);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 6px;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 @layer components {
-  .page {
-    @apply mx-auto w-full max-w-page px-4 sm:px-8;
-  }
-
-  /* Reading text: research statements, project text, walk-through steps. */
-  .prose-text {
-    @apply text-[16px] leading-[1.7] text-ink sm:text-[17px];
-  }
-
-  /* Small data label: dates, figure annotations, step counters. */
-  .eyebrow {
-    @apply font-mono text-[12px] leading-snug text-ink-3;
-  }
-
-  .label {
-    @apply text-[13px] font-medium text-ink-3;
-  }
-
-  .link {
-    @apply text-accent underline decoration-[1px] underline-offset-[0.18em] hover:text-accent-ink hover:decoration-2 active:text-ink;
-  }
-
-  /* A title that is also a link: reads as text, still shows it can be followed. */
-  .title-link {
-    @apply underline decoration-line decoration-[1px] underline-offset-[0.2em] hover:text-accent hover:decoration-accent active:text-accent-ink;
-  }
-
-  .button {
-    @apply inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-[15px] font-medium text-paper shadow-sm transition-colors hover:bg-accent-ink active:bg-ink;
-  }
-
-  .button-secondary {
-    @apply inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-[15px] font-medium text-ink shadow-sm transition-colors hover:border-ink/30 hover:bg-slate-50;
-  }
-
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)];
+    @apply rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(27,34,32,0.04),0_10px_28px_-16px_rgba(27,34,32,0.18)];
   }
-
-  .badge {
-    @apply inline-flex items-center rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[12.5px] font-medium text-teal-800;
-  }
-
   .tag {
-    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[12.5px] text-ink-2;
+    @apply inline-flex items-center rounded-md border border-line bg-paper px-2 py-0.5 text-[12.5px] text-ink-2;
   }
-
-  .kicker {
-    @apply text-[13px] font-semibold uppercase tracking-[0.08em] text-accent;
-  }
-
-  /* soft gradient background used behind the hero */
-  .mesh {
-    background:
-      radial-gradient(40rem 24rem at 85% 10%, rgba(20, 184, 166, 0.14), transparent 60%),
-      radial-gradient(36rem 22rem at 10% 0%, rgba(14, 165, 233, 0.12), transparent 60%),
-      linear-gradient(to bottom, #f8fafc, #ffffff);
-  }
-
-  .figure-caption {
-    @apply mt-2 text-[13px] leading-snug text-ink-2;
+  .badge {
+    @apply inline-flex items-center rounded-full border border-[#e4b8aa] bg-[#fbefe9] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent-ink;
   }
 
   /* Missing information that only Shaf can supply. Visible on purpose. */
   .placeholder {
     @apply rounded-[2px] border border-dashed border-[#8a6a00] bg-[#fff4c2] px-1 font-sans text-[0.92em] text-[#4a3700];
   }
+
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /* Small mono label used for section numbers, metadata and plate captions. */
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3;
+  }
+
+  .link {
+    @apply underline decoration-line decoration-1 underline-offset-[0.22em] transition-colors hover:text-accent-ink hover:decoration-accent;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
 }
 
-.print-only {
-  display: none;
+/* Headings split by GSAP stay hidden until split; the fallback reveals them if scripts never run. */
+.js .split-heading {
+  visibility: hidden;
+  animation: reveal-fallback 0s 2.5s forwards;
+}
+.js [data-intro] {
+  opacity: 0;
+  animation: intro-fallback 0.4s 2.5s forwards;
+}
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-/* progress bar under the hero stack stages */
 @keyframes grow {
   from {
     width: 0;
   }
   to {
     width: 100%;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -156,76 +138,5 @@
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-}
-
-@media print {
-  @page {
-    margin: 16mm 14mm;
-  }
-  html {
-    font-size: 10.5pt;
-  }
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  [data-site-nav],
-  [data-print-hide],
-  [data-scrolly-graphic],
-  .maplibregl-map {
-    display: none !important;
-  }
-  .print-only {
-    display: block;
-  }
-  [data-scrolly-step] {
-    min-height: 0 !important;
-    padding: 0 0 10pt !important;
-    display: block !important;
-  }
-  [data-scrolly-step] > div {
-    border: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    background: none !important;
-  }
-  .page {
-    max-width: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  figure,
-  li,
-  img,
-  tr {
-    break-inside: avoid;
-  }
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-  a {
-    color: #000 !important;
-  }
-  main a[href^='http']::after,
-  main a[href^='mailto']::after {
-    content: ' (' attr(href) ')';
-    font-size: 8.5pt;
-    word-break: break-all;
-    color: #333;
-  }
-  .placeholder {
-    background: none;
-    border-color: #000;
-    color: #000;
-  }
-  /* figures print in their final state even if the reader never scrolled to them */
-  [data-animate],
-  [data-animate-children] * {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    stroke-dashoffset: 0 !important;
   }
 }
