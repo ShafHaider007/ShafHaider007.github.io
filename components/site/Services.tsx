@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/paths'
 import { services } from './content'
 import { icons, type IconName } from './icons'
-import { map, trees } from './story-data'
+import { map, preview, trees } from './story-data'
 
 type Rect = { x: number; y: number; w: number; h: number }
 const N = services.length
@@ -171,7 +171,7 @@ export function Services() {
     <section id="services" className="tale" ref={root} aria-labelledby="sv" style={{ '--n': N } as React.CSSProperties}>
       <div className="tale-stage" ref={stage}>
         <div className="tale-art" aria-hidden="true">
-          <div className="world">
+          <div className="world" style={{ backgroundImage: `url(${preview})` }}>
             <img src={asset('/story/hills.webp')} srcSet={`${asset('/story/hills-1100.webp')} 1100w, ${asset('/story/hills.webp')} 2000w`} sizes="100vw" width={2000} height={1500} alt="" loading="lazy" decoding="async" />
             <img className="detail" src={asset('/story/detail.webp')} width={2100} height={1100} alt="" loading="lazy" decoding="async" />
             <img className="classes" src={asset('/story/classes.webp')} width={2000} height={1500} alt="" loading="lazy" decoding="async" />
