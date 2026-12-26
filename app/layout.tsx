@@ -13,7 +13,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <noscript>
-          <style>{'.split-parent{visibility:visible!important}.cell{opacity:1!important}.draw{stroke-dashoffset:0!important}.story{height:auto!important}.stick{position:static!important;height:auto!important}.chapters{position:static!important;width:auto!important;gap:48px}.chapter{grid-area:auto!important;opacity:1!important}.rail,.tags,.stick canvas{display:none!important}'}</style>
+          <style>{'.split-parent{visibility:visible!important}.tale{height:auto!important}.tale-stage{position:relative!important;height:auto!important;padding:60svh 0 0}.tale-art{bottom:auto!important;height:60svh}.tale-art>:not(.world),.ticks{display:none!important}.panel{position:static!important;width:auto!important}.lines{gap:40px}.line{grid-area:auto!important;opacity:1!important;transform:none!important}'}</style>
         </noscript>
       </head>
       <body className={sans.variable}>{children}</body>
