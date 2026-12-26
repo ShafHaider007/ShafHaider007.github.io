@@ -29,7 +29,9 @@ function useSharedLink() {
   useEffect(() => {
     const land = () => {
       const id = decodeURIComponent(location.hash.slice(1))
-      if (id && id !== 'home') document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+      const to = id && id !== 'home' ? document.getElementById(id) : null
+      // On a slow connection people may already be scrolling: leave them where they are.
+      if (to && (scrollY < 10 || Math.abs(to.getBoundingClientRect().top) < innerHeight / 2)) to.scrollIntoView({ behavior: 'instant' })
       requestAnimationFrame(() => document.documentElement.classList.add('ready'))
     }
     const t = window.setTimeout(land, 120)
