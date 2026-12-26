@@ -27,12 +27,13 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 - `components/site/content.ts`: all text, links and project details
 - `components/site/Home.tsx`: the page and its order
-- `components/site/Services.tsx`, `ForestStudy.tsx`: the two 3D scroll stories
+- `components/site/Services.tsx`: the 3D scroll story
 - `components/site/Story.tsx`, `scene.ts`: the pinned scroll behaviour and the WebGL landscape
-- `components/site/Schematics.tsx`: the drawings for the other projects
+- `components/site/Projects.tsx`: the selected projects; `icons.ts`: tech marks (Simple Icons, CC0; DeepSeek from LobeHub Icons, MIT)
+- `public/projects`: Unsplash photos (credited on the page), Mottainai app screens from Google Play, and the UN SDG 15 icon
 - `styles/globals.css`: colours, type and layout
 
-The landscape and drawings are generated in code. They explain methods and are not project data.
+The landscape is generated in code. Photos illustrate the subject and are not from the project sites.
 
 `components/reactbits` holds components adapted from [React Bits](https://reactbits.dev), used under its own licence (MIT + Commons Clause).
 

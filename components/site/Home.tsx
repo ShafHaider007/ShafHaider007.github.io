@@ -3,10 +3,9 @@ import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import SplitText from '@/components/reactbits/SplitText'
 import TextPressure from '@/components/reactbits/TextPressure'
-import { ForestStudy } from './ForestStudy'
+import { Projects } from './Projects'
 import { Services } from './Services'
-import { art } from './Schematics'
-import { career, links, more, orgs, projects, tools } from './content'
+import { career, links, more, orgs, tools } from './content'
 
 const Topography = dynamic(() => import('@/components/reactbits/Topography'), { ssr: false })
 
@@ -69,23 +68,8 @@ export default function Home() {
         <Services />
 
         <section id="projects" aria-labelledby="proj-t">
-          <div className="wrap proj-head"><h2 id="proj-t"><Title text="Selected projects" /></h2><p className="lead">What I was responsible for, and how each one was done. The drawings explain the method; they are not project data.</p></div>
-          <ForestStudy />
-          {projects.map((p, i) => {
-            const Art = art[p.id]
-            return (
-              <article key={p.id} id={`project-${p.id}`} className={`proj ${p.id} ${i % 2 ? '' : 'flip'}`} aria-labelledby={`p-${p.id}`}>
-                <div className="proj-art"><Art /></div>
-                <div className="proj-copy">
-                  <h3 id={`p-${p.id}`}>{p.title}</h3>
-                  <p className="lead">{p.what}</p>
-                  <ul>{p.how.map((h) => <li key={h}>{h}</li>)}</ul>
-                  <dl><div><dt>Role</dt><dd>{p.role}</dd></div><div><dt>For</dt><dd>{p.client}</dd></div><div><dt>Tools</dt><dd>{p.tools}</dd></div></dl>
-                  {p.link && <a className="btn" href={p.link[1]} target="_blank" rel="noreferrer">{p.link[0]}</a>}
-                </div>
-              </article>
-            )
-          })}
+          <div className="wrap proj-head"><h2 id="proj-t"><Title text="Selected projects" /></h2><p className="lead">What I was responsible for, and how each one was done. Photos show the subject, not the project sites.</p></div>
+          <Projects />
           <div className="wrap more">{more.map(([t, x]) => <div key={t}><h3>{t}</h3><p>{x}</p></div>)}</div>
         </section>
 

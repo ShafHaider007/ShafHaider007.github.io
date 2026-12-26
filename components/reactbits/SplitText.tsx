@@ -351,6 +351,8 @@ const SplitText = ({
 
       const splitInstance = new GSAPSplitText(el, {
         type: splitType,
+        // Whole lines stay readable to screen readers, so no aria-label is needed on a plain span.
+        aria: splitType === 'lines' ? 'none' : 'auto',
         smartWrap: true,
         autoSplit: splitType === 'lines',
         mask: mask ? unit : undefined,
